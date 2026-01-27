@@ -149,9 +149,12 @@ ggplot(midwest, aes(x = percollege, y = percbelowpoverty, colour = percwhite)) +
   labs(
     x = "% college educated",
     y = "% below poverty line",
-    title = "ADD TITLE"
+    colour = "% white",
+    title = "College education vs. poverty rates per state"
   )
 ```
+
+The clear outlier seen in WI is Menominee. It has a percentage below poverty of about 48%, with a % white of 10%. In this county live mostly american indian people, with an amount of 89%.
 
 ## Part 2
 
