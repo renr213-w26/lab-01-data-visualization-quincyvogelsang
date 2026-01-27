@@ -118,7 +118,7 @@ ggplot(midwest, aes(y = area)) +
 
 The typical county area per a state is showed by the line in the boxplot, which is the median. The two highest areas are in WI and MI, as these lines are the highest in the plots. The two lowest are IN and OH, as those sit the lowest.
 
-The least variability is seen in the states OH and IN. As these boxes are the flattest. The most variability is seen in IL, WI and MI as these are significantly bigger. \
+The least variability is seen in the states OH and IN. As these boxes are the flattest. The most variability is seen in IL, WI and MI as these are significantly bigger.\
 
 From the data viewer we see that the largest county is Marquette in MI, with an area of 0.110.
 
@@ -195,3 +195,5 @@ ggplot(nc_county, aes(x = land_area_m2, y = density))+
     title = "population density per square meters land area"
   )
 ```
+
+The relationships of the graphs of question 8 and question 9 are the same. For both no clear relationship is displayed. This is because converting from miles to meters is a conversion which uses a constant on all values. Meaning they all change the same way.
