@@ -124,6 +124,22 @@ From the data viewer we see that the largest county is Marquette in MI, with an 
 
 ### Question 6
 
+```{r}
+midwest <- midwest |>
+  mutate(metro = if_else(inmetro == 1, "Yes", "No"))
+
+ggplot(midwest, aes(x = state, fill = metro)) +
+  geom_bar(position = "fill") +
+  labs(
+    x = "State",
+    y = "Proportion",
+    title = "Metro vs non metro counties by states"
+  )
+
+```
+
+The state with the highest percentage of metro counties is OH with around 45%. After this comes IN with around 43% metro counties. The last three counties: WI, MI and IL are very similar, around 26% metro counties.
+
 ### Question 7
 
 ```{r}
