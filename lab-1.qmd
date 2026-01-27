@@ -1,5 +1,7 @@
 ---
 title: "Lab 1 - Data visualization"
+author: "Quincy Vogelsang"
+date: "January 28, 2026" 
 format: html
 editor: visual
 ---
@@ -10,17 +12,149 @@ editor: visual
 
 ### Question 1
 
+```{r}
+library(tidyverse)
+```
+
+```{r}
+glimpse(midwest)
+```
+
+```{r}
+ggplot(midwest, aes(x = popdensity)) +
+  geom_histogram(binwidth = 100) + 
+  labs(
+    x = "Population density",
+    y = "Count",
+    title = "Population density of midwestern counties",
+    subtitle = "Binwidth = 100"
+  )
+
+ggplot(midwest, aes(x = popdensity)) +
+  geom_histogram(binwidth = 1000) + 
+  labs(
+    x = "Population density",
+    y = "Count",
+    title = "Population density of midwestern counties",
+    subtitle = "Binwidth = 1000"
+  )
+
+ggplot(midwest, aes(x = popdensity)) +
+  geom_histogram(binwidth = 10000) + 
+  labs(
+    x = "Population density",
+    y = "Count",
+    title = "Population density of midwestern counties",
+    subtitle = "Binwidth = 10000"
+  )
+
+ggplot(midwest, aes(x = popdensity)) +
+  geom_histogram(binwidth = 100000) + 
+  labs(
+    x = "Population density",
+    y = "Count",
+    title = "Population density of midwestern counties",
+    subtitle = "Binwidth = 100000"
+  )
+```
+
+The binwidth that is most appropriate to display this data, is the binwidth of 1000. A bindwidth of 100 shows too much and is therefore more chaotic and less clearly readable. A binwidth of 10000 or higher shows too little difference between the different data points of density.
+
 ### Question 2
+
+```{r}
+ggplot(midwest, aes(x = popdensity)) +
+  geom_boxplot() +
+  labs (
+    x = "Population density",
+    title = "Boxplot of  Midwest population density",
+    )
+```
+
+The distributions are severely positively skewed. There are quite some areas which have a quite low population density. Indicating they are more rural than town-like. The most severe outlier is the county Cook in IL, with a population density of around 88000.
 
 ### Question 3
 
+```{r}
+ggplot(midwest, aes(x = percollege, y = percbelowpoverty, colour = state, shape = state)) +
+  geom_point() +
+  labs(
+    x = "Percentage of people with a college degree",
+    y = "Percentage below poverty",
+    title = "Relationship between education and poverty in Midwest Counties"
+  )
+```
+
+From the relationship between these two variables we can see that when there is a higher percentage of people with a college degree the percentage below poverty decreases. So there is a negative relationship. The outlier for percentage people with a college degree is in the county Washtenaw in MI, with a percentage of 48.07. The outlier on the other side for percentage below poverty is in the county Menominee in WI, with a percentage of 48.69.
+
 ### Question 4
+
+```{r}
+ggplot(midwest, aes(x = percbelowpoverty, y = percollege, colour = state, shape = state)) +
+  geom_point() +
+  geom_smooth(se = FALSE) +
+  facet_wrap(~state) + 
+  labs(
+    x = "Percentage below poverty",
+    y = "Percentage of people with a college degree",
+    title = "Relationship between education and poverty in Midwest Counties"
+  )
+```
+
+I prefer the plot from question 4, it is way more clear. From the graph in question 3 it is very difficult to see the differences between the states. Along with the line in question four, the different graphs really help with indicating a difference.
 
 ### Question 5
 
+```{r}
+ggplot(midwest, aes(y = area)) +
+  geom_boxplot() +
+  facet_wrap(~state) +
+  labs(
+    x = "State",
+    y = "Area",
+    title = "Area of a county based on state"
+  )
+```
+
+The typical county area per a state is showed by the line in the boxplot, which is the median. The two highest areas are in WI and MI, as these lines are the highest in the plots. The two lowest are IN and OH, as those sit the lowest.
+
+The least variability is seen in the states OH and IN. As these boxes are the flattest. The most variability is seen in IL, WI and MI as these are significantly bigger.\
+
+From the data viewer we see that the largest county is Marquette in MI, with an area of 0.110.
+
 ### Question 6
 
+```{r}
+midwest <- midwest |>
+  mutate(metro = if_else(inmetro == 1, "Yes", "No"))
+
+ggplot(midwest, aes(x = state, fill = metro)) +
+  geom_bar(position = "fill") +
+  labs(
+    x = "State",
+    y = "Proportion",
+    title = "Metro vs non metro counties by states"
+  )
+
+```
+
+The state with the highest percentage of metro counties is OH with around 45%. After this comes IN with around 43% metro counties. The last three counties: WI, MI and IL are very similar, around 26% metro counties.
+
 ### Question 7
+
+```{r}
+ggplot(midwest, aes(x = percollege, y = percbelowpoverty, colour = percwhite)) +
+  geom_point(alpha = 0.5, size = 2) +
+  facet_wrap(~state) +
+  labs(
+    x = "% college educated",
+    y = "% below poverty line",
+    colour = "% white",
+    title = "College education vs. poverty rates per state"
+  )
+```
+
+The clear outlier seen in WI is Menominee. It has a percentage below poverty of about 48%, with a % white of 10%. In this county live mostly american indian people, with an amount of 89%.
 
 ## Part 2
 
@@ -28,4 +162,38 @@ editor: visual
 
 ### Question 8
 
+```{r}
+nc_county <- read_csv("data/nc-county.csv")
+```
+
+```{r}
+glimpse(nc_county)
+```
+
+My guess is that the relationship between population density and land area is positive. I think an increase in land area will likely show an increase in population density.
+
+```{r}
+ggplot(nc_county, aes(x = land_area_mi2, y = density)) +
+  geom_point() +
+  labs(
+    x = "land area (square miles)",
+    y = "population density",
+    title = "population density per square miles land area"
+  )
+```
+
+There is no clear relationship between population density and land area, the points are scattered and do not show a clear line they follow. My guess was incorrect.
+
 ### Question 9
+
+```{r}
+ggplot(nc_county, aes(x = land_area_m2, y = density))+
+  geom_point()+
+  labs(
+    x = "land area (square meters)",
+    y = "population density",
+    title = "population density per square meters land area"
+  )
+```
+
+The relationships of the graphs of question 8 and question 9 are the same. For both no clear relationship is displayed. This is because converting from miles to meters is a conversion which uses a constant on all values. Meaning they all change the same way.
